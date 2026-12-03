@@ -1,0 +1,20 @@
+{
+  "author": "Hajar",
+  "method": "RandomForestRegressor, sigma = std of trees",
+  "params": {
+    "n_estimators": 200,
+    "max_features": 0.33,
+    "min_samples_leaf": 1,
+    "n_jobs": -1
+  },
+  "train_predict_seconds": [
+    6.751485824584961,
+    7.658064842224121,
+    7.305302619934082,
+    7.30271577835083
+  ],
+  "cpu_count": 2,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "model": "random_forest",
+  "saved": "2026-12-03 02:48:49"
+}
