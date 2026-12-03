@@ -44,7 +44,7 @@ Tout se fait dans **Google Colab** : rien à installer sur votre ordinateur, il 
 
 | Membre | Modèle choisi | `MODEL_NAME` | Dossier déposé |
 |---|---|---|---|
-| Hajar | Random Forest | `random_forest` | `random_forest_outputs/` ✅ |
+| Hajar | Random Forest | `random_forest` | `random_forest_outputs/`  |
 | ________ | ________ | ________ | |
 | ________ | ________ | ________ | |
 | ________ | ________ | ________ | |
@@ -67,7 +67,7 @@ Avoir des méthodes différentes rend l'ensemble de l'équipe plus intéressant,
 5. Tout de suite : *Fichier → **Enregistrer une copie dans Drive***. Renommez la copie, par exemple `02_<votre_modele>_Prenom.ipynb`. Travaillez **uniquement dans cette copie**.
 
 ### Étape 2 : récupérer le kit
-Exécutez la première cellule de code (▶ ou Maj+Entrée). Elle télécharge le dépôt dans Colab (`/content/equipe`) et affiche `Dossier de travail : /content/equipe`.
+Exécutez la première cellule de code . Elle télécharge le dépôt dans Colab (`/content/equipe`) et affiche `Dossier de travail : /content/equipe`.
 Si Colab affiche « Avertissement : ce notebook n'a pas été créé par Google », cliquez sur *Exécuter quand même*.
 
 ### Étape 3 : mettre votre modèle (seule cellule à modifier)
