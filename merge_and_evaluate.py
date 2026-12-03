@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Merge the prediction files of all team members and evaluate them.
 
-    python merge_and_evaluate.py --outputs outputs --data data --out team_results
+    python merge_and_evaluate.py --outputs . --data data --out team_results
 
-Expects outputs/<model>/pred_<model>_seed<k>.csv (format: see uq_common.save_predictions).
+Finds every pred_<model>_seed<k>.csv below --outputs, e.g. random_forest_outputs/ (format: see uq_common.save_predictions).
 Builds, in addition to each model, the TEAM ENSEMBLE (equal-weight mixture of the models):
     mu_team    = mean_m mu_m
     sigma_team = sqrt( mean_m sigma_m^2  +  var_m mu_m )
@@ -34,7 +34,8 @@ COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#6a4ce2", "#ec4647"]
 
 def read_model_files(outputs, splits):
     preds = {}
-    for f in sorted(glob.glob(os.path.join(outputs, "*", "pred_*_seed*.csv"))):
+    # accepts <outputs>/<model>_outputs/ as well as <outputs>/outputs/<model>/ (any depth)
+    for f in sorted(set(glob.glob(os.path.join(outputs, "**", "pred_*_seed*.csv"), recursive=True))):
         m = re.match(r"pred_(.+)_seed(\d+)\.csv$", os.path.basename(f))
         if not m:
             continue
@@ -76,7 +77,7 @@ def evaluate(df):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--outputs", default="outputs")
+    ap.add_argument("--outputs", default=".")
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="team_results")
     a = ap.parse_args()
