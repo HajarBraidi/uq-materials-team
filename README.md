@@ -19,7 +19,7 @@ Tout se fait dans **Google Colab** : rien à installer sur votre ordinateur, il 
 | `02_modele_equipe_TEMPLATE.ipynb` | **Le modèle de notebook pour les 3 autres membres**, avec 3 exemples prêts et la place pour votre propre modèle. | Oui, une copie chacun |
 | `03_rassembler_les_modeles.ipynb` | Rassemble les 4 modèles et calcule l'incertitude de l'équipe. | Non |
 | `merge_and_evaluate.py` | Le script utilisé par le notebook 03. | Non |
-| `random_forest_outputs/` | Les résultats de Hajar (4 fichiers CSV et 1 JSON). | Non |
+| `random_forest_outputs/` | Les résultats de 01_random_forest_Hajar (4 fichiers CSV et 1 JSON). | Non |
 
 ---
 
