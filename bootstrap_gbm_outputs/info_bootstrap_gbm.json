@@ -1,0 +1,17 @@
+{
+  "author": "Afras",
+  "method": "bootstrap_gbm",
+  "params": {
+    "members": 10
+  },
+  "train_predict_seconds": [
+    37.577860593795776,
+    38.39331269264221,
+    38.07676434516907,
+    38.076213359832764
+  ],
+  "cpu_count": 2,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "model": "bootstrap_gbm",
+  "saved": "2026-12-06 14:38:49"
+}
