@@ -1,0 +1,17 @@
+{
+  "author": "Fatima Zahra Salmi",
+  "method": "deep_ensemble_mlp",
+  "params": {
+    "members": 5
+  },
+  "train_predict_seconds": [
+    9.72121262550354,
+    6.600786924362183,
+    12.123436689376831,
+    11.503256559371948
+  ],
+  "cpu_count": 2,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "model": "deep_ensemble_mlp",
+  "saved": "2026-12-10 20:19:29"
+}
