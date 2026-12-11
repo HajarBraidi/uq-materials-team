@@ -1,0 +1,32 @@
+{
+  "author": "Hajar",
+  "method": "RandomForestRegressor, sigma = std of trees",
+  "params": {
+    "n_estimators": 200,
+    "max_features": 0.33,
+    "min_samples_leaf": 1,
+    "n_jobs": -1
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "train_predict_seconds": [
+    5.68,
+    5.86,
+    7.53,
+    5.53
+  ],
+  "sigma_scale_val": [
+    0.9926338374628679,
+    1.4478636488104162,
+    0.8270008477201126,
+    0.8282006956399581
+  ],
+  "cpu_count": 4,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "model": "random_forest",
+  "saved": "2026-12-11 08:03:32"
+}
