@@ -1,0 +1,46 @@
+
+services:
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    privileged: true
+    devices:
+      - /dev/kmsg
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+ 
+  execution-time-exporter:
+    image: python:3.11-slim
+    container_name: execution-time-exporter
+    working_dir: /app
+    volumes:
+      - ./execution_time_exporter.py:/app/execution_time_exporter.py:ro
+      - ./requirements-exporter.txt:/app/requirements.txt:ro
+      - ../orchestrator_outputs:/data:ro
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && python execution_time_exporter.py"
+    ports:
+      - "8001:8000"
+    restart: unless-stopped

@@ -1,0 +1,41 @@
+services:
+  data-loader:
+    image: alpine:3.20
+    volumes:
+      - ../data:/source:ro
+      - uq_orchestrator_data:/destination
+    command: sh -c "cp -r /source/. /destination/"
+    restart: "no"
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      data-loader:
+        condition: service_completed_successfully
+    environment:
+      EXECUTION_MODE: sequential
+      DATA_VOLUME: uq_orchestrator_data
+      OUTPUT_VOLUME: uq_orchestrator_outputs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - uq_orchestrator_data:/workspace/data:ro
+      - uq_orchestrator_outputs:/workspace/orchestrator_outputs
+
+  output-exporter:
+    image: alpine:3.20
+    depends_on:
+      orchestrator:
+        condition: service_completed_successfully
+    volumes:
+      - uq_orchestrator_outputs:/source:ro
+      - ../orchestrator_outputs:/destination
+    command: sh -c "mkdir -p /destination && cp -r /source/. /destination/"
+    restart: "no"
+
+volumes:
+  uq_orchestrator_data:
+    external: true
+  uq_orchestrator_outputs:
+    external: true
